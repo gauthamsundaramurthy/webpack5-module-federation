@@ -16,7 +16,7 @@ module.exports = {
         },
     },
     output: {
-        publicPath: "auto",
+        publicPath: "http://localhost:3000/",
         path: path.resolve(__dirname, "dist"),
         filename: "[name].[contenthash].js",
         clean: true, // cleans the build folder before each build
@@ -83,7 +83,7 @@ module.exports = {
                 "./store": "./src/store", // expose redux store + actions
             },
             remotes: {
-                remoteApp: 'remoteApp@http://localhost:3001/remoteEntry1.js'
+                remoteApp: 'remoteApplication@http://localhost:3001/remoteEntry1.js'
             },
             shared: {
                 react: {
@@ -95,6 +95,10 @@ module.exports = {
                     requiredVersion: false
                 },
                 '@reduxjs/toolkit': { 
+                    singleton: true,
+                    requiredVersion: false
+                },
+                'react-router-dom': {
                     singleton: true,
                     requiredVersion: false
                 },

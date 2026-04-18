@@ -10,7 +10,7 @@ module.exports = {
         historyApiFallback: true,
     },
     output: {
-        publicPath: 'auto',
+        publicPath: "http://localhost:3001/",
         path: path.resolve(__dirname, 'dist'),
         clean: true,
     },
@@ -38,11 +38,12 @@ module.exports = {
     },
     plugins: [
         new ModuleFederationPlugin({
-            name: 'remoteApp',
+            name: 'remoteApplication',
             filename: 'remoteEntry1.js',
             exposes: {
-                './Button': './src/Button',
-                './Input': './src/Input'
+                './Button': './src/components/Button',
+                './Input': './src/components/Input',
+                './ProductsRoute': './src/routes/ProductsRoute'
             },
             remotes: {
                 hostApp: "hostApp@http://localhost:3000/remoteEntry.js",
@@ -57,6 +58,10 @@ module.exports = {
                     requiredVersion: false
                 },
                 '@reduxjs/toolkit': { 
+                    singleton: true,
+                    requiredVersion: false
+                },
+                'react-router-dom': {
                     singleton: true,
                     requiredVersion: false
                 },

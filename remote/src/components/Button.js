@@ -13,7 +13,7 @@ const Button = (props) => {
             <button style={{ padding: "10px", background: backgroundColor, color: textColor }}>
                 Remote button
             </button>
-            <button onClick={() => dispatch(setColor("black"))}>
+            <button onClick={() => dispatch(setColor("pink"))}>
                 Change Color
             </button>
         </>
