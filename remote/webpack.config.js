@@ -43,7 +43,8 @@ module.exports = {
             exposes: {
                 './Button': './src/components/Button',
                 './Input': './src/components/Input',
-                './ProductsRoute': './src/routes/ProductsRoute'
+                './ProductsList': './src/pages/ProductsList',
+                './ProductsDetail': './src/pages/ProductsDetail',
             },
             remotes: {
                 hostApp: "hostApp@http://localhost:3000/remoteEntry.js",
@@ -58,10 +59,6 @@ module.exports = {
                     requiredVersion: false
                 },
                 '@reduxjs/toolkit': { 
-                    singleton: true,
-                    requiredVersion: false
-                },
-                'react-router-dom': {
                     singleton: true,
                     requiredVersion: false
                 },
